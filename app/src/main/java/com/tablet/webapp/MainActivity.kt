@@ -21,8 +21,10 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.RadioGroup
@@ -39,7 +41,8 @@ import androidx.core.view.WindowInsetsControllerCompat
 class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
-    private lateinit var errorOverlay: LinearLayout
+    private lateinit var errorOverlay: FrameLayout
+    private lateinit var retryButton: Button
     private lateinit var errorTitleText: TextView
     private lateinit var errorSubText: TextView
 
@@ -101,10 +104,28 @@ class MainActivity : AppCompatActivity() {
 
         webView = findViewById(R.id.webView)
         errorOverlay = findViewById(R.id.errorOverlay)
+        retryButton = findViewById(R.id.retryButton)
         errorTitleText = findViewById(R.id.errorTitleText)
         errorSubText = findViewById(R.id.errorSubText)
 
         defaultUserAgent = webView.settings.userAgentString
+
+        // 左上角手动刷新重连按钮
+        retryButton.setOnClickListener {
+            val retryUrl = lastAttemptedUrl.ifBlank {
+                getPrefs().getString(KEY_URL, "") ?: ""
+            }
+            if (retryUrl.isNotBlank()) {
+                cancelAutoRetry()
+                errorTitleText.text = "正在重新连接…"
+                errorSubText.text = "请稍候，若连接失败将继续自动重试"
+                hasMainFrameError = false
+                webView.stopLoading()
+                webView.loadUrl(retryUrl)
+            } else {
+                showSettingsDialog(isFirstLaunch = true)
+            }
+        }
 
         setupWebView()
         setupBackPress()
@@ -204,7 +225,6 @@ class MainActivity : AppCompatActivity() {
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
                 if (hasMainFrameError) {
-                    // 加载出错时保持遮盖并继续等待下一次 5 秒重试
                     scheduleAutoRetry()
                 } else if (url != null && (url.startsWith("http://") || url.startsWith("https://"))) {
                     hideErrorOverlay()
@@ -323,7 +343,6 @@ class MainActivity : AppCompatActivity() {
                         resetGesture()
                     }
                 } else if (gestureTapCount == 0 && inTopRight && now - lastGestureTapTime <= TAP_INTERVAL_MS) {
-                    // 容错：右上角不小心多点了第 6 下时，依然保持等待移动到右下角
                     lastGestureTapTime = now
                 } else {
                     resetGesture()
@@ -437,7 +456,6 @@ class MainActivity : AppCompatActivity() {
         container.addView(desktopUaCheck)
         container.addView(zoomCheck)
 
-        // 用 ScrollView 包裹，防止横屏弹出输入法时遮挡下方按钮
         val scrollView = ScrollView(this).apply {
             addView(container)
         }
