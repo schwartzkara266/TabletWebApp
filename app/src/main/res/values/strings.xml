@@ -1,0 +1,4 @@
+<resources>
+    <!-- 把下面的“我的平板应用”改成你想在平板桌面显示的名字 -->
+    <string name="app_name">我的平板应用</string>
+</resources>
