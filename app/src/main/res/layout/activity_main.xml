@@ -10,45 +10,72 @@
         android:layout_height="match_parent" />
 
     <!-- 网络或服务器异常时的原生遮盖页（不暴露任何网址与报错码） -->
-    <LinearLayout
+    <FrameLayout
         android:id="@+id/errorOverlay"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="#121212"
         android:clickable="true"
         android:focusable="true"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:padding="32dp"
         android:visibility="gone">
 
-        <ImageView
-            android:layout_width="76dp"
-            android:layout_height="76dp"
-            android:contentDescription="状态提示"
-            android:src="@drawable/ic_network_error" />
-
-        <TextView
-            android:id="@+id/errorTitleText"
+        <!-- 左上角：手动刷新重连按钮 -->
+        <Button
+            android:id="@+id/retryButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:gravity="center"
-            android:text="网络连接异常或服务暂不可用"
-            android:textColor="#FFFFFF"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:layout_gravity="top|start"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="#263238"
+            android:minHeight="44dp"
+            android:paddingStart="18dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="10dp"
+            android:text="刷新重连"
+            android:textAllCaps="false"
+            android:textColor="#ECEFF1"
+            android:textSize="15sp" />
 
-        <TextView
-            android:id="@+id/errorSubText"
+        <!-- 居中：图标 + 提示语 -->
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_gravity="center"
             android:gravity="center"
-            android:text="请检查平板网络设置，系统正在自动重试连接…"
-            android:textColor="#B0BEC5"
-            android:textSize="14sp" />
+            android:orientation="vertical"
+            android:padding="32dp">
 
-    </LinearLayout>
+            <ImageView
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                android:contentDescription="状态提示"
+                android:src="@drawable/ic_network_error" />
+
+            <TextView
+                android:id="@+id/errorTitleText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center"
+                android:text="网络连接异常或服务暂不可用"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/errorSubText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="请检查平板网络设置，系统正在自动重试连接…"
+                android:textColor="#B0BEC5"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+    </FrameLayout>
 
 </FrameLayout>
