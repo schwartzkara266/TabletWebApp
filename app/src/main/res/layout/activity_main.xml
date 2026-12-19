@@ -9,7 +9,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <!-- 网络或服务器异常时的原生遮盖页 （不暴露任何网址与报错码） -->
+    <!-- 网络或服务器异常时的原生遮盖页（不暴露任何网址与报错码） -->
     <LinearLayout
         android:id="@+id/errorOverlay"
         android:layout_width="match_parent"
