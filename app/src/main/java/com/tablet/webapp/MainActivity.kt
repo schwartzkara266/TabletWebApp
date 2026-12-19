@@ -21,10 +21,8 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
-import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.RadioGroup
@@ -41,8 +39,7 @@ import androidx.core.view.WindowInsetsControllerCompat
 class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
-    private lateinit var errorOverlay: FrameLayout
-    private lateinit var retryButton: Button
+    private lateinit var errorOverlay: LinearLayout
     private lateinit var errorTitleText: TextView
     private lateinit var errorSubText: TextView
 
@@ -104,28 +101,10 @@ class MainActivity : AppCompatActivity() {
 
         webView = findViewById(R.id.webView)
         errorOverlay = findViewById(R.id.errorOverlay)
-        retryButton = findViewById(R.id.retryButton)
         errorTitleText = findViewById(R.id.errorTitleText)
         errorSubText = findViewById(R.id.errorSubText)
 
         defaultUserAgent = webView.settings.userAgentString
-
-        // 左上角手动刷新重连按钮
-        retryButton.setOnClickListener {
-            val retryUrl = lastAttemptedUrl.ifBlank {
-                getPrefs().getString(KEY_URL, "") ?: ""
-            }
-            if (retryUrl.isNotBlank()) {
-                cancelAutoRetry()
-                errorTitleText.text = "正在重新连接…"
-                errorSubText.text = "请稍候，若连接失败将继续自动重试"
-                hasMainFrameError = false
-                webView.stopLoading()
-                webView.loadUrl(retryUrl)
-            } else {
-                showSettingsDialog(isFirstLaunch = true)
-            }
-        }
 
         setupWebView()
         setupBackPress()
