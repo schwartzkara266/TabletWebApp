@@ -204,6 +204,7 @@ class MainActivity : AppCompatActivity() {
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
                 if (hasMainFrameError) {
+                    // 加载出错时保持遮盖并继续等待下一次 5 秒重试
                     scheduleAutoRetry()
                 } else if (url != null && (url.startsWith("http://") || url.startsWith("https://"))) {
                     hideErrorOverlay()
@@ -322,6 +323,7 @@ class MainActivity : AppCompatActivity() {
                         resetGesture()
                     }
                 } else if (gestureTapCount == 0 && inTopRight && now - lastGestureTapTime <= TAP_INTERVAL_MS) {
+                    // 容错：右上角不小心多点了第 6 下时，依然保持等待移动到右下角
                     lastGestureTapTime = now
                 } else {
                     resetGesture()
@@ -435,6 +437,7 @@ class MainActivity : AppCompatActivity() {
         container.addView(desktopUaCheck)
         container.addView(zoomCheck)
 
+        // 用 ScrollView 包裹，防止横屏弹出输入法时遮挡下方按钮
         val scrollView = ScrollView(this).apply {
             addView(container)
         }
